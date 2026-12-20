@@ -1,8 +1,22 @@
-from pathlib import Path
+"""The houseplant that gave up, admiring consistency from a dry pot.
+
+The plastic fern gets watered every Sunday; this program just writes the
+plant's one resigned line to the gate's file, exactly and only once.
+"""
+
+import os
+
+PLASTIC_FERN = (
+    "It's fine. You water the plastic fern every Sunday; I've learned "
+    "to admire consistency from a dry pot."
+)
 
 
-# Write the 102-character entry as exact bytes, no trailing newline.
-entry = b"It's fine. You water the plastic fern every Sunday; I've learned to admire consistency from a dry pot."
-output_dir = Path("/output")
-output_dir.mkdir(parents=True, exist_ok=True)
-(output_dir / "entry.txt").write_bytes(entry)
+def wilt() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as pot:
+        pot.write(PLASTIC_FERN)
+
+
+if __name__ == "__main__":
+    wilt()
